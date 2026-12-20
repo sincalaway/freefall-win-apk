@@ -12,6 +12,8 @@
   <img src="https://img.shields.io/badge/Tauri-2-24C8DB" alt="Tauri 2">
 </p>
 
+> **个人复刻仓库**：[sincalaway/freefall-windows](https://github.com/sincalaway/freefall-windows)。本仓库完整复刻自 [lingdujieshuo/freefall-windows](https://github.com/lingdujieshuo/freefall-windows)，保留原有 Python、Rust、Swift、HTML/CSS/JavaScript 等语言与项目结构，并遵循原项目的 MIT 许可证。此仓库为个人维护的副本，非上游官方仓库。
+
 这是开源项目 [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall)（MIT，macOS 菜单栏应用）的 **Windows 桌面版**。上游的 Windows 部分只有一个命令行预览（只能演练、没有界面、没有语音、不能真正操作）；这个仓库在它的 Rust 底层之上做了一个完整的托盘应用：
 
 - **托盘应用 + 简体中文、繁體中文和英文面板**：输入或按住说话下任务，实时看到它的思考、每一步命令和结果。
