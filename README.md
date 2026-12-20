@@ -52,6 +52,12 @@
 
 两个版本均内置 Python 运行环境，视觉模型和离线语音模型需要另行准备。免安装版沿用当前 Windows 用户的设置、缓存和凭据。切换版本前，请先从系统托盘退出正在运行的 Freefall。
 
+### GitHub Actions 自动构建
+
+每次向本仓库的 `main` 分支推送后，`Build installers` 工作流会自动构建 Windows x64 安装版 `.exe`，并将安装包和 `SHA256SUMS.txt` 上传到该次 Actions 运行记录的 Artifacts 中；也可在 Actions 页面手动运行。
+
+当前源码没有 Android 客户端或移动端构建目标，Tauri 应用依赖 Windows 专属后端，因此此工作流不会生成 Android APK。要支持 Android，需要先单独移植并实现 Android 客户端。
+
 程序尚未签名。可用 PowerShell 的 `Get-FileHash` 对照 [SHA256SUMS.txt](https://github.com/lingdujieshuo/freefall-windows/releases/download/v0.2.8/SHA256SUMS.txt) 验证文件。
 
 需要 Windows 10 2004 或更高版本（Windows 11 推荐），WebView2 运行时（Windows 10/11 已自带）。
@@ -187,7 +193,7 @@ $env:RUSTUP_TOOLCHAIN = "stable-x86_64-pc-windows-msvc"
 
 ```powershell
 $repo = Join-Path $HOME "freefall-windows"
-git clone --branch main https://github.com/lingdujieshuo/freefall-windows.git "$repo"
+git clone --branch main https://github.com/sincalaway/freefall-windows.git "$repo"
 if ($LASTEXITCODE -eq 0) { & "$repo\build.cmd" }
 ```
 
