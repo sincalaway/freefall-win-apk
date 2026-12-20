@@ -12,7 +12,7 @@
   <img src="https://img.shields.io/badge/Tauri-2-24C8DB" alt="Tauri 2">
 </p>
 
-> **个人复刻仓库**：[sincalaway/freefall-windows](https://github.com/sincalaway/freefall-windows)。Windows 源码复刻自 [lingdujieshuo/freefall-windows](https://github.com/lingdujieshuo/freefall-windows)；Android 子项目 `clients/android-joyride` 复刻自 [fundotinc/joyride](https://github.com/fundotinc/joyride)。两个客户端保留各自的技术栈、项目结构和 MIT 许可证；它们是同一仓库中的独立应用，并非上游官方仓库。
+> **个人复刻仓库**：[sincalaway/freefall-win-apk](https://github.com/sincalaway/freefall-win-apk)。Windows 源码复刻自 [lingdujieshuo/freefall-windows](https://github.com/lingdujieshuo/freefall-windows)；Android 子项目 `clients/android-joyride` 复刻自 [fundotinc/joyride](https://github.com/fundotinc/joyride)。两个客户端保留各自的技术栈、项目结构和 MIT 许可证；它们是同一仓库中的独立应用，并非上游官方仓库。
 
 这是开源项目 [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall)（MIT，macOS 菜单栏应用）的 **Windows 桌面版**。上游的 Windows 部分只有一个命令行预览（只能演练、没有界面、没有语音、不能真正操作）；这个仓库在它的 Rust 底层之上做了一个完整的托盘应用：
 
@@ -41,11 +41,11 @@
 
 ## 安装
 
-### Windows x64 下载 · [v0.2.8 发布说明](https://github.com/sincalaway/freefall-windows/releases/tag/v0.2.8)
+### Windows x64 下载 · [v0.2.8 发布说明](https://github.com/sincalaway/freefall-win-apk/releases/tag/v0.2.8)
 
 | 版本 | 使用方法 |
 |---|---|
-| [安装版 EXE](https://github.com/sincalaway/freefall-windows/releases/download/v0.2.8/Freefall_0.2.8_x64-setup.exe) | 按当前用户安装，无需管理员权限。 |
+| [安装版 EXE](https://github.com/sincalaway/freefall-win-apk/releases/download/v0.2.8/Freefall_0.2.8_x64-setup.exe) | 按当前用户安装，无需管理员权限。 |
 
 **想自己编译？** 查看[从 GitHub 拉取源码并一键生成 Windows 安装包](#从源码构建)。准备好环境后，在仓库根目录运行 `.\build.cmd` 即可。
 
@@ -57,7 +57,7 @@
 
 更新后，工作流还会构建 Joyride Android ARM64 debug APK，并分别上传两种安装包及 SHA-256 校验文件。Windows 安装包未签名；Android APK 是可侧载安装的 debug 包，应用 ID 带 `.debug` 后缀，不是用于 Play 商店发布的正式签名版本。
 
-程序尚未签名。可用 PowerShell 的 `Get-FileHash` 对照 [Windows SHA-256 文件](https://github.com/sincalaway/freefall-windows/releases/download/v0.2.8/Freefall-Windows-SHA256SUMS.txt) 验证文件。
+程序尚未签名。可用 PowerShell 的 `Get-FileHash` 对照 [Windows SHA-256 文件](https://github.com/sincalaway/freefall-win-apk/releases/download/v0.2.8/Freefall-Windows-SHA256SUMS.txt) 验证文件。
 
 需要 Windows 10 2004 或更高版本（Windows 11 推荐），WebView2 运行时（Windows 10/11 已自带）。
 
@@ -65,7 +65,7 @@
 
 完整 Android 项目位于 `clients/android-joyride`，作为独立客户端与 Windows Freefall 共存，不改变 Windows 的 Python、Rust、Swift 和前端实现。Joyride 是 Android 13+、ARM64 的 OpenAI Skydive 实验性移植版；其使用条件、ChatGPT 账号要求和辅助功能设置见该目录的 [README](clients/android-joyride/README.md)。原项目的 Kotlin、Java 源码与 MIT 许可证均保留。
 
-下载：[Joyride Android ARM64 debug APK](https://github.com/sincalaway/freefall-windows/releases/download/v0.2.8/Joyride-Android-arm64-debug.apk) · [SHA-256](https://github.com/sincalaway/freefall-windows/releases/download/v0.2.8/Joyride-Android-arm64-debug.apk.sha256)。
+下载：[Joyride Android ARM64 debug APK](https://github.com/sincalaway/freefall-win-apk/releases/download/v0.2.8/Joyride-Android-arm64-debug.apk) · [SHA-256](https://github.com/sincalaway/freefall-win-apk/releases/download/v0.2.8/Joyride-Android-arm64-debug.apk.sha256)。
 
 本机调试构建可在仓库根目录运行：
 
@@ -207,7 +207,7 @@ $env:RUSTUP_TOOLCHAIN = "stable-x86_64-pc-windows-msvc"
 
 ```powershell
 $repo = Join-Path $HOME "freefall-windows"
-git clone --branch main https://github.com/sincalaway/freefall-windows.git "$repo"
+git clone --branch main https://github.com/sincalaway/freefall-win-apk.git "$repo"
 if ($LASTEXITCODE -eq 0) { & "$repo\build.cmd" }
 ```
 
