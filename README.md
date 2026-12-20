@@ -41,16 +41,15 @@
 
 ## 安装
 
-### Windows x64 下载 · [v0.2.8 发布说明](https://github.com/lingdujieshuo/freefall-windows/releases/tag/v0.2.8)
+### Windows x64 下载 · [v0.2.8 发布说明](https://github.com/sincalaway/freefall-windows/releases/tag/v0.2.8)
 
 | 版本 | 使用方法 |
 |---|---|
-| [安装版 EXE](https://github.com/lingdujieshuo/freefall-windows/releases/download/v0.2.8/Freefall_0.2.8_x64-setup.exe) | 按当前用户安装，无需管理员权限。 |
-| [免安装版 ZIP](https://github.com/lingdujieshuo/freefall-windows/releases/download/v0.2.8/Freefall_0.2.8_x64-portable.zip) | 完整解压到较短的路径，例如 `D:\Freefall`，双击 `freefall-desktop.exe`。保留同目录的 `brain` 文件夹。 |
+| [安装版 EXE](https://github.com/sincalaway/freefall-windows/releases/download/v0.2.8/Freefall_0.2.8_x64-setup.exe) | 按当前用户安装，无需管理员权限。 |
 
 **想自己编译？** 查看[从 GitHub 拉取源码并一键生成 Windows 安装包](#从源码构建)。准备好环境后，在仓库根目录运行 `.\build.cmd` 即可。
 
-两个版本均内置 Python 运行环境，视觉模型和离线语音模型需要另行准备。免安装版沿用当前 Windows 用户的设置、缓存和凭据。切换版本前，请先从系统托盘退出正在运行的 Freefall。
+安装版内置 Python 运行环境，视觉模型和离线语音模型需要另行准备；安装后使用当前 Windows 用户的设置、缓存和凭据。
 
 ### GitHub Actions 自动构建
 
@@ -58,13 +57,15 @@
 
 更新后，工作流还会构建 Joyride Android ARM64 debug APK，并分别上传两种安装包及 SHA-256 校验文件。Windows 安装包未签名；Android APK 是可侧载安装的 debug 包，应用 ID 带 `.debug` 后缀，不是用于 Play 商店发布的正式签名版本。
 
-程序尚未签名。可用 PowerShell 的 `Get-FileHash` 对照 [SHA256SUMS.txt](https://github.com/lingdujieshuo/freefall-windows/releases/download/v0.2.8/SHA256SUMS.txt) 验证文件。
+程序尚未签名。可用 PowerShell 的 `Get-FileHash` 对照 [Windows SHA-256 文件](https://github.com/sincalaway/freefall-windows/releases/download/v0.2.8/Freefall-Windows-SHA256SUMS.txt) 验证文件。
 
 需要 Windows 10 2004 或更高版本（Windows 11 推荐），WebView2 运行时（Windows 10/11 已自带）。
 
 ## Android 客户端：Joyride
 
 完整 Android 项目位于 `clients/android-joyride`，作为独立客户端与 Windows Freefall 共存，不改变 Windows 的 Python、Rust、Swift 和前端实现。Joyride 是 Android 13+、ARM64 的 OpenAI Skydive 实验性移植版；其使用条件、ChatGPT 账号要求和辅助功能设置见该目录的 [README](clients/android-joyride/README.md)。原项目的 Kotlin、Java 源码与 MIT 许可证均保留。
+
+下载：[Joyride Android ARM64 debug APK](https://github.com/sincalaway/freefall-windows/releases/download/v0.2.8/Joyride-Android-arm64-debug.apk) · [SHA-256](https://github.com/sincalaway/freefall-windows/releases/download/v0.2.8/Joyride-Android-arm64-debug.apk.sha256)。
 
 本机调试构建可在仓库根目录运行：
 
@@ -202,7 +203,7 @@ $env:RUSTUP_TOOLCHAIN = "stable-x86_64-pc-windows-msvc"
 
 复制下面整段到 PowerShell。源码会放在当前用户目录的 `freefall-windows` 文件夹里。如果已经用 Git 拉取过，请直接用第 4 步。
 
-> 一键脚本随 `main` 分支提供。v0.2.8 发布时的源码压缩包中还没有根目录的 `build.cmd`，请使用下面的命令获取包含脚本的源码。
+> v0.2.8 源码压缩包包含根目录的 `build.cmd`，可直接运行；以下命令也会克隆本仓库 `main` 分支。
 
 ```powershell
 $repo = Join-Path $HOME "freefall-windows"
