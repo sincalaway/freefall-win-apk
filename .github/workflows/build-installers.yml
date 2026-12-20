@@ -15,6 +15,8 @@ concurrency:
 jobs:
   windows-installer:
     name: Windows x64 installer
+    # Android-only toolchain fixes can avoid an unchanged, lengthy Windows rebuild.
+    if: ${{ !contains(github.event.head_commit.message || '', '[android-only]') }}
     runs-on: windows-latest
     timeout-minutes: 90
     env:
@@ -86,14 +88,14 @@ jobs:
           fi
           set +o pipefail
           set +e
-          yes | "$sdkmanager" --sdk_root="$ANDROID_HOME" --licenses >/dev/null
+          yes | "$sdkmanager" --sdk_root="$ANDROID_HOME" --channel=3 --licenses >/dev/null
           sdkmanager_status=${PIPESTATUS[1]}
           set -e
           set -o pipefail
           if [[ "$sdkmanager_status" -ne 0 ]]; then
             exit "$sdkmanager_status"
           fi
-          "$sdkmanager" --sdk_root="$ANDROID_HOME" --install "platforms;android-37" "build-tools;37.0.0" "platform-tools"
+          "$sdkmanager" --sdk_root="$ANDROID_HOME" --channel=3 --install "platforms;android-37.0" "build-tools;37.0.0" "platform-tools"
 
       - name: Test and build installable debug APK
         working-directory: clients/android-joyride
